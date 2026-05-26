@@ -301,7 +301,7 @@ A estrutura básica de uma simulação de Monte Carlo envolve:
 <!-- print(paste("Erro absoluto:", abs(pi - pi_estimado))) -->
 <!-- ``` -->
 
-**Exemplo Prático 1: Estimando o valor de $\pi$ (Abordagem Geométrica e Convergência)**
+**Estimando o valor de $\pi$ (Abordagem Geométrica e Convergência)**
 
 O exemplo clássico de Monte Carlo consiste em aproximar o valor de $\pi$ utilizando geometria e probabilidade. Imagine um quadrado de lado $2$ centrado na origem, cuja área é $2 \times 2 = 4$. Dentro dele, inscrevemos um círculo de raio $r = 1$, cuja área é $\pi r^2 = \pi$.
 
@@ -400,7 +400,8 @@ ggplot2::ggplot(dados_simulacao, ggplot2::aes(x = n, y = pi_estimado)) +
 Note como, no início da simulação (valores baixos de $N$), a estimativa oscila de forma agressiva. À medida que o número de pontos simulados se torna suficientemente grande, a linha verde deve estabilizar e convergir em torno da linha tracejada, que representa o valor real de $\pi$. Você vai aprender a construir e personalizar gráficos usando o pacote `ggplot2` no [Capítulo 4](04-visualizacao.qmd).
 :::
 
-**Exemplo Prático 2: Precificação de Opções Financeiras (Call Européia)**
+::: {.callout-tip collapse="true" title="Clique e veja um exemplo extra"}
+**Precificação de Opções Financeiras (Call Européia)**
 
 No contexto financeiro, os métodos de Monte Carlo são fundamentais para precificar derivativos complexos. Vamos considerar o caso de uma **Opção de Compra Europeia (European Call Option)**. 
 
@@ -465,7 +466,7 @@ print(paste("Preço estimado da Opção via Monte Carlo: R$", round(preco_opcao_
 
 Neste exemplo, cada iteração do loop gera uma trajetória independente para o preço final da ação no vencimento. Ao final, a média de todos os cenários possíveis fornece uma aproximação robusta do preço justo do derivativo sob as premissas adotadas.
 
-
+:::
 
 
 
