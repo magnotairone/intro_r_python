@@ -28,7 +28,7 @@ A função `ggplot()` inicializa um gráfico ggplot2 e define os dados que serã
 library(tidyverse)
 library(gapminder)
 
-gapminder_2007 <- gapminder %>% 
+gapminder_2007 <- gapminder |> 
   filter(year == 2007)
 
 ggplot(data = gapminder_2007)
@@ -85,11 +85,11 @@ Abaixo, mostramos outras possíveis geometrias. Algumas alterações foram feita
 
 ```{r}
 # Filtrar dados para o Brasil
-dados_pais <- gapminder %>%
+dados_pais <- gapminder |>
   filter(country == "Brazil")
 
 # Criar gráfico de linha
-ggplot(data = gapminder %>%
+ggplot(data = gapminder |>
          filter(country == "Brazil"), 
        aes(x = year, y = lifeExp)) +
   geom_line()
@@ -113,10 +113,10 @@ ggplot(data = gapminder_2007, aes(x = continent, y = lifeExp)) +
 `geom_text()`:
 
 ```{r}
-gapminder_2007 %>% 
-  group_by(continent) %>% 
+gapminder_2007 |> 
+  group_by(continent) |> 
   summarise(mean_lifeExp = mean(lifeExp),
-            mean_gdpPercap = mean(gdpPercap)) %>% 
+            mean_gdpPercap = mean(gdpPercap)) |> 
   ggplot(aes(x = mean_gdpPercap, y = mean_lifeExp, label = continent)) +
   geom_point() +
   geom_text(vjust = -0.5, hjust = 0.5)
@@ -137,7 +137,7 @@ As facetas são adicionadas usando a função `facet_wrap()` para criar uma matr
 Por exemplo, podemos usar facetas para criar um gráfico de dispersão separado para dois anos distintos, permitindo comparar as relações entre o PIB per capta e a expectativa de vida nesses dois anos.
 
 ```{r}
-gapminder_anos <- gapminder %>% 
+gapminder_anos <- gapminder |> 
   filter(year == 1952 | year == 2007)
 
 ggplot(data = gapminder_anos, 
@@ -379,18 +379,18 @@ Quando você estiver explorando diferentes tipos de gráficos para visualizar se
 **a)** O gráfico abaixo mostra o histórico de cada musica no ranking ao longo das semanas.
 
 ```{r echo=FALSE}
-billboard_longer <- billboard %>% 
+billboard_longer <- billboard |> 
   pivot_longer(
     cols = starts_with("wk"), 
     names_to = "week", 
     values_to = "rank",
     values_drop_na = TRUE
-  ) %>% 
+  ) |> 
   mutate(
     week = parse_number(week)
   )
 
-billboard_longer %>% 
+billboard_longer |> 
   ggplot(aes(x = week, y = rank, group = track)) + 
   geom_line(alpha = 0.25) + 
   scale_y_reverse() +
@@ -401,8 +401,8 @@ billboard_longer %>%
 **b)** O gráfico abaixo é uma pequena alteração do apresentado no item **a)**, no eixo x é apresentada a data que a música entrou no ranking.
 
 ```{r echo=FALSE}
-billboard_longer %>% 
-  mutate(date = date.entered + lubridate::weeks(week)) %>% 
+billboard_longer |> 
+  mutate(date = date.entered + lubridate::weeks(week)) |> 
   ggplot(aes(x = date, y = rank, group = track)) + 
   geom_line(alpha = 0.25) + 
   scale_y_reverse()+
@@ -413,9 +413,9 @@ billboard_longer %>%
 **c)** O gráfico abaixo mostra o histórico de duas músicas no ranking: "Higher" e "With Arms Wide Open".
 
 ```{r echo=FALSE}
-billboard_longer %>% 
-  mutate(date = date.entered + lubridate::weeks(week)) %>% 
-  filter(track == "Higher" | track == "With Arms Wide Open") %>% 
+billboard_longer |> 
+  mutate(date = date.entered + lubridate::weeks(week)) |> 
+  filter(track == "Higher" | track == "With Arms Wide Open") |> 
   ggplot(aes(x = date, y = rank, color = track)) + 
   geom_line(alpha = 1) + 
   scale_y_reverse() +

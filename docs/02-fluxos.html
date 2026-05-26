@@ -644,7 +644,7 @@ Nota
 <!-- print(paste("Valor estimado de Pi:", pi_estimado)) -->
 <!-- print(paste("Erro absoluto:", abs(pi - pi_estimado))) -->
 <!-- ``` -->
-<p><strong>Exemplo Prático: Estimando o valor de <span class="math inline">\(\pi\)</span> (Abordagem Geométrica e Convergência)</strong></p>
+<p><strong>Estimando o valor de <span class="math inline">\(\pi\)</span> (Abordagem Geométrica e Convergência)</strong></p>
 <p>O exemplo clássico de Monte Carlo consiste em aproximar o valor de <span class="math inline">\(\pi\)</span> utilizando geometria e probabilidade. Imagine um quadrado de lado <span class="math inline">\(2\)</span> centrado na origem, cuja área é <span class="math inline">\(2 \times 2 = 4\)</span>. Dentro dele, inscrevemos um círculo de raio <span class="math inline">\(r = 1\)</span>, cuja área é <span class="math inline">\(\pi r^2 = \pi\)</span>.</p>
 <p>Se sortearmos pontos aleatórios uniformemente dentro desse quadrado, a probabilidade <span class="math inline">\(p\)</span> de um ponto cair dentro do círculo é a razão entre as áreas:</p>
 <p><span class="math display">\[p = \frac{\text{Área do Círculo}}{\text{Área do Quadrado}} = \frac{\pi}{4}\]</span></p>
@@ -718,10 +718,22 @@ Nota
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Note como, no início da simulação (valores baixos de <span class="math inline">\(N\)</span>), a estimativa oscila de forma agressiva. À medida que o número de pontos simulados se aproxima de <span class="math inline">\(10.000\)</span>, a linha verde estabiliza e converge em torno da linha tracejada, que representa o valor real de <span class="math inline">\(\pi\)</span>. Você vai aprender a construir e personalizar gráficos usando o pacote <code>ggplot2</code> no <a href="./04-visualizacao.html">Capítulo 4</a>.</p>
+<p>Note como, no início da simulação (valores baixos de <span class="math inline">\(N\)</span>), a estimativa oscila de forma agressiva. À medida que o número de pontos simulados se torna suficientemente grande, a linha verde deve estabilizar e convergir em torno da linha tracejada, que representa o valor real de <span class="math inline">\(\pi\)</span>. Você vai aprender a construir e personalizar gráficos usando o pacote <code>ggplot2</code> no <a href="./04-visualizacao.html">Capítulo 4</a>.</p>
 </div>
 </div>
-<p><strong>Exemplo Prático: Precificação de Opções Financeiras (Call Européia)</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Clique e veja um exemplo extra">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Clique e veja um exemplo extra
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Precificação de Opções Financeiras (Call Européia)</strong></p>
 <p>No contexto financeiro, os métodos de Monte Carlo são fundamentais para precificar derivativos complexos. Vamos considerar o caso de uma <strong>Opção de Compra Europeia (European Call Option)</strong>.</p>
 <p>Uma opção de compra dá ao investidor o direito (mas não a obrigação) de comprar uma ação em uma data futura específica (Data de Vencimento <span class="math inline">\(T\)</span>) por um preço previamente combinado (Preço de Exercício ou <em>Strike Price</em> <span class="math inline">\(K\)</span>).</p>
 <ul>
@@ -781,6 +793,9 @@ Nota
 </div>
 </div>
 <p>Neste exemplo, cada iteração do loop gera uma trajetória independente para o preço final da ação no vencimento. Ao final, a média de todos os cenários possíveis fornece uma aproximação robusta do preço justo do derivativo sob as premissas adotadas.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-fluxos-funcoes" class="level2" data-number="2.3">
