@@ -1,5 +1,7 @@
 # Introdução {.unnumbered}
 
+![](img/capa.png){.capa-livro fig-alt="Capa do livro Primeiros Passos em R e Python, de Magno Severino: duas correntes de marcas sobem da base, uma de pontos vermelhos e amarelos e outra de anéis e traços azuis, se entrelaçam em uma trança e se fundem em um feixe de linhas coloridas que sai pelo alto à direita, ao lado de dois grupos de pontos."}
+
 Este livro consiste em notas de aula do minicurso de Introdução às Linguagens de Programação R e Python.
 
 Se você está interessado nos fundamentos da linguagem R, você pode encontrar esses tópicos na primeira parte do livro. Por outro lado, se deseja explorar os fundamentos de Python, a segunda parte é onde você encontrará essas informações.
