@@ -1,12 +1,15 @@
 project:
   type: book
   output-dir: docs
+  # escreve a data de hoje em "Última atualização" (index) a cada render
+  post-render: scripts/atualiza_data.py
 
 python:
   version: C:/Users/m_tai/anaconda3/python.exe
 
 book:
-  title: "Introdução à R e Python"
+  title: "Primeiros Passos em R e Python"
+  subtitle: "Fundamentos de programação para análise de dados"
   author: "Magno Severino"
   date: "03/22/2026" # "03/03/2024"
   downloads: [pdf]
