@@ -270,7 +270,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#listas" id="toc-listas" class="nav-link" data-scroll-target="#listas"><span class="header-section-number">1.6.3</span> Listas</a></li>
   <li><a href="#dataframes" id="toc-dataframes" class="nav-link" data-scroll-target="#dataframes"><span class="header-section-number">1.6.4</span> DataFrames</a></li>
   </ul></li>
-  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios"><span class="header-section-number">1.7</span> Exercícios</a></li>
+  <li><a href="#exercícios" id="toc-exercícios" class="nav-link" data-scroll-target="#exercícios"><span class="header-section-number">1.7</span> Exercícios</a>
+  <ul class="collapse">
+  <li><a href="#a-carteira-da-marina" id="toc-a-carteira-da-marina" class="nav-link" data-scroll-target="#a-carteira-da-marina"><span class="header-section-number">1.7.1</span> A carteira da Marina</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -812,20 +815,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exercícios" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="exercícios"><span class="header-section-number">1.7</span> Exercícios</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Como usar IA nestes exercícios">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como usar IA nestes exercícios
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cada exercício traz uma indicação de uso de ferramentas de IA:</p>
+<ul>
+<li><span class="ia-nao">Sem IA</span>: escreva e raciocine por conta própria. O objetivo é formar a base que permite avaliar código depois.</li>
+<li><span class="ia-tutora">IA como tutora</span>: peça explicações e dicas, mas não a solução.</li>
+<li><span class="ia-sim">IA liberada</span>: pode gerar código com IA, desde que você verifique o resultado e saiba explicar cada linha.</li>
+</ul>
+</div>
+</div>
 <div id="exr-cap1-retornos" class="exr quarto-float quarto-figure quarto-figure-center anchored" title="Análise de Retornos de Ações">
 <figure class="quarto-float quarto-float-exr figure">
 <div aria-describedby="exr-cap1-retornos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><strong>Análise de Retornos de Ações</strong></p>
-<p>Você é um analista de investimentos. Crie um vetor com 10 retornos mensais de uma ação (valores aleatórios entre -0.05 e 0.10). Utilize:</p>
-<ul>
-<li><code>length()</code> para verificar o tamanho</li>
-<li>Indexação para acessar o 3º e 7º retornos</li>
-<li>Indexação lógica para identificar meses com retorno positivo</li>
-<li><code>mean()</code> para calcular o retorno médio</li>
-</ul>
+<p><strong>Análise de Retornos de Ações</strong> <span class="ia-nao">Sem IA</span></p>
+<p>Você é um analista de investimentos. Crie um vetor com 10 retornos mensais de uma ação (valores aleatórios entre -0.05 e 0.10), usando <code>set.seed(123)</code> antes de gerá-los.</p>
 <div class="hint">
 <p>Considere usar <code>runif()</code> para gerar os dados.</p>
 </div>
+<p><strong>Antes de executar</strong>, escreva no papel o que você espera como resultado de cada item. Depois execute e compare.</p>
+<ol type="1">
+<li><code>length()</code> aplicada ao vetor</li>
+<li>A classe e o tamanho de <code>retornos &gt; 0</code></li>
+<li>O acesso ao 3º e ao 7º retornos. O que acontece se você escrever <code>retornos[3, 7]</code>? Por quê?</li>
+<li>Os retornos positivos, obtidos com indexação lógica</li>
+<li>Entre quais valores o retorno médio, calculado com <code>mean()</code>, precisa estar</li>
+</ol>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-retornos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Exercício&nbsp;1.1
@@ -835,15 +858,15 @@ Exercício&nbsp;1.1
 <div id="exr-cap1-risco-credito" class="exr quarto-float quarto-figure quarto-figure-center anchored" title="">
 <figure class="quarto-float quarto-float-exr figure">
 <div aria-describedby="exr-cap1-risco-credito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><strong>Classificação de Risco de Crédito</strong></p>
+<p><strong>Classificação de Risco de Crédito</strong> <span class="ia-nao">Sem IA</span></p>
 <p>Crie um fator com a classificação de risco (“Baixo”, “Médio”, “Alto”) de 8 empresas: <code>c("Baixo", "Médio", "Alto", "Baixo", "Alto", "Médio", "Baixo", "Alto")</code></p>
-<p>Utilize:</p>
-<ul>
-<li><code>class()</code> para verificar o tipo</li>
-<li><code>levels()</code> para visualizar as categorias</li>
-<li><code>as.numeric()</code> para converter o fator em números</li>
-<li>Contar quantas empresas estão em cada nível de risco</li>
-</ul>
+<ol type="1">
+<li>Use <code>class()</code> para verificar o tipo e <code>levels()</code> para visualizar as categorias</li>
+<li>Conte quantas empresas estão em cada nível de risco</li>
+<li><strong>Antes de executar:</strong> que números você espera de <code>as.numeric()</code> aplicada ao fator?</li>
+<li>Execute. Qual número cada categoria recebeu? Explique de onde vem essa ordem</li>
+<li>Consulte <code>?factor</code> e use o argumento <code>levels</code> para que os números sigam a ordem Baixo, Médio, Alto</li>
+</ol>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-risco-credito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Exercício&nbsp;1.2
@@ -853,21 +876,20 @@ Exercício&nbsp;1.2
 <div id="exr-cap1-matriz" class="exr quarto-float quarto-figure quarto-figure-center anchored" title="">
 <figure class="quarto-float quarto-float-exr figure">
 <div aria-describedby="exr-cap1-matriz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><strong>Matriz de Dados Econômicos</strong></p>
+<p><strong>Matriz de Dados Econômicos</strong> <span class="ia-nao">Sem IA</span></p>
 <p>Crie uma matriz 4×3 representando PIB trimestral (em bilhões) de 4 estados:</p>
 <pre><code>         Q1    Q2    Q3
 SP    1500  1550  1600
 MG     800   820   850
 RJ     700   720   740
 BA     500   510   520</code></pre>
-<p>Utilize:</p>
-<ul>
-<li><code>rownames()</code> e <code>colnames()</code> para nomear</li>
-<li><code>dim()</code>, <code>nrow()</code>, <code>ncol()</code> para verificar dimensões</li>
-<li>Acessar o PIB de SP no Q2</li>
-<li>Acessar toda a coluna de Q3</li>
-<li>Calcular o PIB total por estado usando <code>rowSums()</code></li>
-</ul>
+<ol type="1">
+<li>Use <code>rownames()</code> e <code>colnames()</code> para nomear linhas e colunas</li>
+<li>Use <code>dim()</code>, <code>nrow()</code> e <code>ncol()</code> para verificar as dimensões</li>
+<li>Acesse o PIB de SP no Q2 e toda a coluna de Q3</li>
+<li>Calcule o PIB total por estado usando <code>rowSums()</code></li>
+<li>Explique, com suas palavras, a diferença entre <code>pib_matriz[1, ]</code>, <code>pib_matriz[, 1]</code> e <code>pib_matriz[1]</code></li>
+</ol>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-matriz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Exercício&nbsp;1.3
@@ -877,7 +899,7 @@ Exercício&nbsp;1.3
 <div id="exr-cap1-lista" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
 <figure class="quarto-float quarto-float-exr figure">
 <div aria-describedby="exr-cap1-lista-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><strong>Lista de Informações de Empresa</strong></p>
+<p><strong>Lista de Informações de Empresa</strong> <span class="ia-tutora">IA como tutora</span></p>
 <p>Crie uma lista chamada <code>empresa_data</code> contendo:</p>
 <ul>
 <li><code>nome</code>: “Petrobras”</li>
@@ -885,12 +907,14 @@ Exercício&nbsp;1.3
 <li><code>cotacoes</code>: um vetor com 5 cotações de ações (ex: 25.5, 26.3, 25.8, 27.1, 26.9)</li>
 <li><code>anos_operacao</code>: 60</li>
 </ul>
-<p>Utilize:</p>
-<ul>
-<li>Operador <code>$</code> para acessar cada elemento</li>
-<li>Colchetes duplos <code>[[]]</code> para acessar por índice</li>
-<li>A segunda cotação usando <code>empresa_data[["cotacoes"][2]</code></li>
-</ul>
+<p>Em seguida:</p>
+<ol type="1">
+<li>Use o operador <code>$</code> para acessar cada elemento</li>
+<li>Use colchetes duplos <code>[[]]</code> para acessar elementos por índice</li>
+<li>Acesse a segunda cotação usando <code>empresa_data[["cotacoes"]][2]</code></li>
+<li>Execute <code>mean(empresa_data["cotacoes"])</code> e <code>mean(empresa_data[["cotacoes"]])</code>. Por que só uma funciona?</li>
+<li>Peça a uma IA que explique a diferença entre <code>[ ]</code> e <code>[[ ]]</code> sem mostrar código. Use <code>class()</code> para conferir se a explicação está correta</li>
+</ol>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-lista-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Exercício&nbsp;1.4
@@ -900,8 +924,8 @@ Exercício&nbsp;1.4
 <div id="exr-cap1-dataframe" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
 <figure class="quarto-float quarto-float-exr figure">
 <div aria-describedby="exr-cap1-dataframe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><strong>DataFrame de Economia Regional</strong></p>
-<p>Crie um dataframe com dados de 5 regiões brasileiras:</p>
+<p><strong>DataFrame de Economia Regional</strong> <span class="ia-tutora">IA como tutora</span></p>
+<p>Crie um dataframe chamado <code>economia_regional</code> com dados de 5 regiões brasileiras:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -944,13 +968,14 @@ Exercício&nbsp;1.4
 </tr>
 </tbody>
 </table>
-<p>Utilize:</p>
-<ul>
-<li>Acessar a coluna “PIB (bilhões)” usando <code>$</code></li>
-<li>Filtrar regiões com desemprego &gt; 10%</li>
-<li>Calcular o PIB médio</li>
-<li>Acessar a segunda linha completamente</li>
-</ul>
+<p>Use os nomes de coluna <code>Regiao</code>, <code>PIB_bilhoes</code>, <code>Taxa_Desemprego</code> e <code>Inflacao</code>.</p>
+<ol type="1">
+<li>Acesse a coluna de PIB usando <code>$</code>, calcule o PIB médio e acesse a segunda linha completamente</li>
+<li>Quais regiões têm desemprego maior que 10%? Responda <strong>olhando a tabela</strong>, sem código</li>
+<li>Execute <code>economia_regional[economia_regional$Taxa_Desemprego &gt; "10", ]</code> e compare com a sua resposta</li>
+<li>Não houve erro nem aviso. O que deu errado? Escreva a versão correta</li>
+<li>Se travar, peça uma dica à IA, mas não a correção</li>
+</ol>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-dataframe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Exercício&nbsp;1.5
@@ -960,7 +985,7 @@ Exercício&nbsp;1.5
 <div id="exr-cap1-NA" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
 <figure class="quarto-float quarto-float-exr figure">
 <div aria-describedby="exr-cap1-NA-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><strong>Tratamento de Dados Faltantes</strong></p>
+<p><strong>Tratamento de Dados Faltantes</strong> <span class="ia-sim">IA liberada</span></p>
 <p>Crie um dataframe com cotações mensais de 3 ativos (com alguns NA):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>ativos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">mes =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
@@ -968,12 +993,13 @@ Exercício&nbsp;1.5
 <span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ativo_b =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">51</span>, <span class="dv">52</span>, <span class="cn">NA</span>, <span class="dv">54</span>, <span class="dv">55</span>),</span>
 <span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ativo_c =</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="cn">NA</span>, <span class="dv">202</span>, <span class="dv">203</span>, <span class="dv">204</span>, <span class="dv">205</span>)</span>
 <span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Utilize:</p>
-<ul>
-<li><code>is.na()</code> para identificar dados faltantes</li>
-<li><code>na.omit()</code> para remover linhas com NA</li>
-<li>Contar quantos NA existem em cada coluna</li>
-</ul>
+<ol type="1">
+<li><strong>Antes de usar IA</strong>, conte na tabela quantos NA existem em cada coluna e quantas linhas estão completas</li>
+<li>Peça à IA um código que identifique os NA, conte quantos há por coluna e calcule a média do <code>ativo_a</code></li>
+<li>Confira as contagens com as que você fez no item 1</li>
+<li>Calcule a média do <code>ativo_a</code> de duas formas: com <code>mean(..., na.rm = TRUE)</code> e depois de aplicar <code>na.omit()</code> ao dataframe. Por que os valores diferem?</li>
+<li>Qual das duas o código da IA usou? Ela justificou a escolha? Qual você usaria, e por quê?</li>
+</ol>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-NA-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Exercício&nbsp;1.6
@@ -983,15 +1009,24 @@ Exercício&nbsp;1.6
 <div id="exr-cap1-desafio" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
 <figure class="quarto-float quarto-float-exr figure">
 <div aria-describedby="exr-cap1-desafio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><strong>Análise Integrada</strong></p>
-<p>Com base em seus conhecimentos:</p>
+<p><strong>Análise Integrada</strong> <span class="ia-sim">IA liberada</span></p>
+<p>Um colega pediu a uma IA um código para calcular a inflação média por estação do ano, considerando dezembro a fevereiro como verão, março a maio como outono, junho a agosto como inverno e setembro a novembro como primavera. A resposta foi esta:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>inflacao_mensal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.35</span>, <span class="fl">0.42</span>, <span class="fl">0.38</span>, <span class="fl">0.45</span>, <span class="fl">0.40</span>, <span class="fl">0.38</span>,</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>                     <span class="fl">0.43</span>, <span class="fl">0.39</span>, <span class="fl">0.41</span>, <span class="fl">0.37</span>, <span class="fl">0.44</span>, <span class="fl">0.36</span>) <span class="sc">/</span> <span class="dv">100</span></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>estacoes <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Verão"</span>, <span class="st">"Outono"</span>, <span class="st">"Inverno"</span>, <span class="st">"Primavera"</span>), <span class="dv">3</span>))</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>analise_inflacao <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">mes =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>,</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>                               <span class="at">estacao =</span> estacoes,</span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a>                               <span class="at">inflacao =</span> inflacao_mensal)</span>
+<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(inflacao <span class="sc">~</span> estacao, <span class="at">data =</span> analise_inflacao, <span class="at">FUN =</span> mean)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <ol type="1">
-<li>Crie um vetor com 12 inflações mensais de um país (valores entre 0.3% e 0.8%)</li>
-<li>Crie um fator com as estações do ano (4 repetições)</li>
-<li>Combine em um dataframe com coluna “mês” (1:12)</li>
-<li>Calcule a inflação média</li>
-<li>Identifique em qual(is) mês(es) a inflação foi maior que a média</li>
-<li>(Desafio extra) Calcule a inflação média por estação</li>
+<li>Execute o código. Há erro ou aviso?</li>
+<li>Calcule a inflação média e identifique em quais meses ela foi maior que a média</li>
+<li>Imprima <code>analise_inflacao</code> e confira, linha a linha, a estação de cada mês. O que está errado?</li>
+<li>Corrija o código, com ou sem IA, e mostre como você sabe que a nova versão está certa</li>
+<li>Calcule <strong>à mão</strong> a média do verão e compare com a do código corrigido</li>
 </ol>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-desafio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -999,8 +1034,169 @@ Exercício&nbsp;1.7
 </figcaption>
 </figure>
 </div>
+<section id="a-carteira-da-marina" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="a-carteira-da-marina"><span class="header-section-number">1.7.1</span> A carteira da Marina</h3>
+<p>Marina juntou R$ 10.000 e decidiu investir pela primeira vez: 60% em uma ação e 40% em renda fixa. Todo mês, ela rebalanceia a carteira para manter essas proporções.</p>
+<p>Seis meses depois, ela abre a planilha com os dados abaixo e se pergunta: <strong>meu dinheiro está ganhando da inflação?</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Mês</th>
+<th>Jan</th>
+<th>Fev</th>
+<th>Mar</th>
+<th>Abr</th>
+<th>Mai</th>
+<th>Jun</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ação</td>
+<td>0.04</td>
+<td>-0.03</td>
+<td>0.02</td>
+<td>0.05</td>
+<td>-0.02</td>
+<td>0.01</td>
+</tr>
+<tr class="even">
+<td>Renda fixa</td>
+<td>0.008</td>
+<td>0.008</td>
+<td>0.008</td>
+<td>0.008</td>
+<td>0.008</td>
+<td>0.008</td>
+</tr>
+<tr class="odd">
+<td>Inflação</td>
+<td>0.004</td>
+<td>0.005</td>
+<td>0.003</td>
+<td>0.006</td>
+<td>0.004</td>
+<td>0.005</td>
+</tr>
+</tbody>
+</table>
+<p>Ajude Marina a responder, escrevendo todo o código em um mesmo script.</p>
+<div id="exr-cap1-carteira-tipos" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
+<figure class="quarto-float quarto-float-exr figure">
+<div aria-describedby="exr-cap1-carteira-tipos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><strong>Cadastrando a carteira</strong> <span class="ia-nao">Sem IA</span></p>
+<p>Antes das contas, Marina quer registrar as informações básicas da carteira. Crie as variáveis abaixo:</p>
+<ul>
+<li><code>valor_inicial</code>, com o valor investido</li>
+<li><code>nome_carteira</code>, com um nome à sua escolha</li>
+<li><code>perfil_risco</code>, um fator com o valor “Moderado”</li>
+<li><code>rebalanceia</code>, indicando se a carteira é rebalanceada</li>
+</ul>
+<p>Em seguida:</p>
+<ol type="1">
+<li><strong>Antes de executar</strong>, escreva a classe que você espera de cada variável</li>
+<li>Confira com <code>class()</code> e com as funções da família <code>is.*</code></li>
+</ol>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-carteira-tipos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Exercício&nbsp;1.8
+</figcaption>
+</figure>
+</div>
+<div id="exr-cap1-carteira-coercao" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
+<figure class="quarto-float quarto-float-exr figure">
+<div aria-describedby="exr-cap1-carteira-coercao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><strong>Um número que não é número</strong> <span class="ia-nao">Sem IA</span></p>
+<p>Marina copiou a inflação de janeiro da sua planilha, em português, e o valor chegou ao R como <code>"0,004"</code>.</p>
+<ol type="1">
+<li>Antes de executar, preveja o resultado de <code>as.numeric("0,004")</code></li>
+<li>Execute e explique o resultado e a mensagem que aparece</li>
+<li>O que acontece ao criar <code>c(0.04, "-0.03")</code>? E ao somar 1 a esse vetor?</li>
+</ol>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-carteira-coercao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Exercício&nbsp;1.9
+</figcaption>
+</figure>
+</div>
+<div id="exr-cap1-carteira-matriz" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
+<figure class="quarto-float quarto-float-exr figure">
+<div aria-describedby="exr-cap1-carteira-matriz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><strong>Os retornos de cada mês</strong> <span class="ia-nao">Sem IA</span></p>
+<p>Para organizar os retornos, crie a matriz <code>retornos</code>, com 2 linhas (Ação e Renda fixa) e 6 colunas (Jan a Jun), e nomeie linhas e colunas.</p>
+<ol type="1">
+<li>Verifique as dimensões</li>
+<li>Confira o retorno da Ação em abril com a tabela</li>
+<li>Refaça a matriz sem <code>byrow = TRUE</code> e chame de <code>retornos_errada</code>. As dimensões mudaram? Houve aviso?</li>
+<li>Que verificação simples revela que <code>retornos_errada</code> está errada?</li>
+</ol>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-carteira-matriz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Exercício&nbsp;1.10
+</figcaption>
+</figure>
+</div>
+<div id="exr-cap1-carteira-vetores" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
+<figure class="quarto-float quarto-float-exr figure">
+<div aria-describedby="exr-cap1-carteira-vetores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><strong>Ganhou da inflação?</strong> <span class="ia-nao">Sem IA</span></p>
+<p>Agora é possível responder à pergunta de Marina. As operações <code>+</code>, <code>-</code>, <code>*</code> e <code>/</code> entre vetores de mesmo tamanho são feitas elemento a elemento. Já <code>sum()</code> e <code>prod()</code> calculam a soma e o produto de todos os elementos de um vetor.</p>
+<ol type="1">
+<li><p>Calcule <strong>à mão</strong> o retorno da carteira em janeiro</p></li>
+<li><p>Crie o vetor <code>inflacao</code> e o vetor <code>retorno_carteira</code>, com o código abaixo. Confira janeiro</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>retorno_carteira <span class="ot">&lt;-</span> <span class="fl">0.6</span> <span class="sc">*</span> retornos[<span class="st">"Ação"</span>, ] <span class="sc">+</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.4</span> <span class="sc">*</span> retornos[<span class="st">"Renda fixa"</span>, ]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Em quais meses a carteira venceu a inflação? Em quantos?</p></li>
+<li><p>O retorno acumulado é <code>prod(1 + retorno_carteira) - 1</code>. Calcule-o e faça o mesmo para a inflação. A carteira venceu?</p></li>
+<li><p>Calcule o saldo final e o retorno real acumulado, dado por <code>(1 + retorno) / (1 + inflação) - 1</code>, com os valores acumulados</p></li>
+<li><p>Um amigo de Marina calculou <code>c(0.6, 0.4) * retornos["Ação", ]</code>. O código roda. O que ele calculou?</p></li>
+</ol>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-carteira-vetores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Exercício&nbsp;1.11
+</figcaption>
+</figure>
+</div>
+<div id="exr-cap1-carteira-dados" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
+<figure class="quarto-float quarto-float-exr figure">
+<div aria-describedby="exr-cap1-carteira-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><strong>Tudo em um só lugar</strong> <span class="ia-tutora">IA como tutora</span></p>
+<p>Marina quer guardar tudo em um único objeto, para não se perder entre tantas variáveis.</p>
+<ol type="1">
+<li>Crie o dataframe <code>historico</code>, com as colunas <code>mes</code>, <code>retorno</code> e <code>inflacao</code></li>
+<li>Acrescente a coluna lógica <code>venceu</code> e filtre apenas os meses em que a carteira perdeu para a inflação</li>
+<li>Crie a lista <code>carteira</code>, com os elementos <code>nome</code>, <code>valor_inicial</code>, <code>perfil</code> e <code>historico</code></li>
+<li>A partir de <code>carteira</code>, acesse o retorno de abril em uma única linha de código</li>
+<li>Peça à IA outra forma de fazer o item 4 e explique por que as duas são equivalentes</li>
+</ol>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-carteira-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Exercício&nbsp;1.12
+</figcaption>
+</figure>
+</div>
+<div id="exr-cap1-carteira-na" class="quarto-float quarto-figure quarto-figure-center anchored" title="">
+<figure class="quarto-float quarto-float-exr figure">
+<div aria-describedby="exr-cap1-carteira-na-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><strong>O mês que faltou</strong> <span class="ia-sim">IA liberada</span></p>
+<p>Ao revisar a planilha, Marina descobre que a inflação de abril era um palpite: o valor oficial ainda não tinha saído. Crie <code>inflacao_na</code>, uma cópia de <code>inflacao</code> com <code>NA</code> na posição 4.</p>
+<ol type="1">
+<li>Antes de usar IA, preveja o resultado de <code>sum(retorno_carteira &gt; inflacao_na)</code></li>
+<li>Pergunte a uma IA: “Em R, como calculo a proporção de meses em que <code>retorno_carteira</code> é maior que <code>inflacao_na</code>?”</li>
+<li>Execute a resposta. Sobre quantos meses a proporção foi calculada?</li>
+<li>Compare com a resposta de um colega que usou outra IA. As duas tratam o <code>NA</code> da mesma forma?</li>
+<li>Escreva, em uma frase, a decisão que você tomou sobre o mês faltante e por quê</li>
+<li>Animada, Marina pensa em investir por mais um ano. Os seis meses bastam para dizer qual é a chance de ela perder para a inflação? O que falta saber?</li>
+</ol>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-exr quarto-uncaptioned" id="exr-cap1-carteira-na-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Exercício&nbsp;1.13
+</figcaption>
+</figure>
+</div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

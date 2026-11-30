@@ -82,3 +82,16 @@
     margin: 0 auto 1.25rem;
   }
 }
+
+/* Indicação de uso de IA nos exercícios */
+.ia-nao::before { content: "🔴 "; }
+.ia-tutora::before { content: "🟡 "; }
+.ia-sim::before { content: "🟢 "; }
+
+.ia-nao,
+.ia-tutora,
+.ia-sim {
+  font-size: 0.85em;
+  font-weight: 600;
+  white-space: nowrap;
+}

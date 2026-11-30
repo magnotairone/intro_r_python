@@ -578,38 +578,47 @@ Um dado pode ser marcado como `NA` em diversas situações, incluindo
 
 ## Exercícios
 
+::: {.callout-note title="Como usar IA nestes exercícios"}
+Cada exercício traz uma indicação de uso de ferramentas de IA:
+
+-   [Sem IA]{.ia-nao}: escreva e raciocine por conta própria. O objetivo é formar a base que permite avaliar código depois.
+-   [IA como tutora]{.ia-tutora}: peça explicações e dicas, mas não a solução.
+-   [IA liberada]{.ia-sim}: pode gerar código com IA, desde que você verifique o resultado e saiba explicar cada linha.
+:::
+
 :::: {#exr-cap1-retornos .exr title="Análise de Retornos de Ações"}
-**Análise de Retornos de Ações**
+**Análise de Retornos de Ações** [Sem IA]{.ia-nao}
 
 Você é um analista de investimentos.
-Crie um vetor com 10 retornos mensais de uma ação (valores aleatórios entre -0.05 e 0.10).
-Utilize:
-
--   `length()` para verificar o tamanho
--   Indexação para acessar o 3º e 7º retornos
--   Indexação lógica para identificar meses com retorno positivo
--   `mean()` para calcular o retorno médio
+Crie um vetor com 10 retornos mensais de uma ação (valores aleatórios entre -0.05 e 0.10), usando `set.seed(123)` antes de gerá-los.
 
 ::: hint
 Considere usar `runif()` para gerar os dados.
 :::
+
+**Antes de executar**, escreva no papel o que você espera como resultado de cada item. Depois execute e compare.
+
+1.  `length()` aplicada ao vetor
+2.  A classe e o tamanho de `retornos > 0`
+3.  O acesso ao 3º e ao 7º retornos. O que acontece se você escrever `retornos[3, 7]`? Por quê?
+4.  Os retornos positivos, obtidos com indexação lógica
+5.  Entre quais valores o retorno médio, calculado com `mean()`, precisa estar
 ::::
 
 ::: {#exr-cap1-risco-credito .exr title=""}
-**Classificação de Risco de Crédito**
+**Classificação de Risco de Crédito** [Sem IA]{.ia-nao}
 
 Crie um fator com a classificação de risco ("Baixo", "Médio", "Alto") de 8 empresas: `c("Baixo", "Médio", "Alto", "Baixo", "Alto", "Médio", "Baixo", "Alto")`
 
-Utilize:
-
--   `class()` para verificar o tipo
--   `levels()` para visualizar as categorias
--   `as.numeric()` para converter o fator em números
--   Contar quantas empresas estão em cada nível de risco
+1.  Use `class()` para verificar o tipo e `levels()` para visualizar as categorias
+2.  Conte quantas empresas estão em cada nível de risco
+3.  **Antes de executar:** que números você espera de `as.numeric()` aplicada ao fator?
+4.  Execute. Qual número cada categoria recebeu? Explique de onde vem essa ordem
+5.  Consulte `?factor` e use o argumento `levels` para que os números sigam a ordem Baixo, Médio, Alto
 :::
 
 ::: {#exr-cap1-matriz .exr title=""}
-**Matriz de Dados Econômicos**
+**Matriz de Dados Econômicos** [Sem IA]{.ia-nao}
 
 Crie uma matriz 4×3 representando PIB trimestral (em bilhões) de 4 estados:
 
@@ -621,17 +630,15 @@ RJ     700   720   740
 BA     500   510   520
 ```
 
-Utilize:
-
--   `rownames()` e `colnames()` para nomear
--   `dim()`, `nrow()`, `ncol()` para verificar dimensões
--   Acessar o PIB de SP no Q2
--   Acessar toda a coluna de Q3
--   Calcular o PIB total por estado usando `rowSums()`
+1.  Use `rownames()` e `colnames()` para nomear linhas e colunas
+2.  Use `dim()`, `nrow()` e `ncol()` para verificar as dimensões
+3.  Acesse o PIB de SP no Q2 e toda a coluna de Q3
+4.  Calcule o PIB total por estado usando `rowSums()`
+5.  Explique, com suas palavras, a diferença entre `pib_matriz[1, ]`, `pib_matriz[, 1]` e `pib_matriz[1]`
 :::
 
 ::: {#exr-cap1-lista title=""}
-**Lista de Informações de Empresa**
+**Lista de Informações de Empresa** [IA como tutora]{.ia-tutora}
 
 Crie uma lista chamada `empresa_data` contendo:
 
@@ -640,17 +647,19 @@ Crie uma lista chamada `empresa_data` contendo:
 -   `cotacoes`: um vetor com 5 cotações de ações (ex: 25.5, 26.3, 25.8, 27.1, 26.9)
 -   `anos_operacao`: 60
 
-Utilize:
+Em seguida:
 
--   Operador `$` para acessar cada elemento
--   Colchetes duplos `[[]]` para acessar por índice
--   A segunda cotação usando `empresa_data[["cotacoes"][2]`
+1.  Use o operador `$` para acessar cada elemento
+2.  Use colchetes duplos `[[]]` para acessar elementos por índice
+3.  Acesse a segunda cotação usando `empresa_data[["cotacoes"]][2]`
+4.  Execute `mean(empresa_data["cotacoes"])` e `mean(empresa_data[["cotacoes"]])`. Por que só uma funciona?
+5.  Peça a uma IA que explique a diferença entre `[ ]` e `[[ ]]` sem mostrar código. Use `class()` para conferir se a explicação está correta
 :::
 
 ::: {#exr-cap1-dataframe title=""}
-**DataFrame de Economia Regional**
+**DataFrame de Economia Regional** [IA como tutora]{.ia-tutora}
 
-Crie um dataframe com dados de 5 regiões brasileiras:
+Crie um dataframe chamado `economia_regional` com dados de 5 regiões brasileiras:
 
 | Região       | PIB (bilhões) | Taxa Desemprego (%) | Inflação (%) |
 |--------------|---------------|---------------------|--------------|
@@ -660,16 +669,17 @@ Crie um dataframe com dados de 5 regiões brasileiras:
 | Sudeste      | 2100          | 8.5                 | 4.8          |
 | Sul          | 800           | 9.3                 | 5.0          |
 
-Utilize:
+Use os nomes de coluna `Regiao`, `PIB_bilhoes`, `Taxa_Desemprego` e `Inflacao`.
 
--   Acessar a coluna "PIB (bilhões)" usando `$`
--   Filtrar regiões com desemprego \> 10%
--   Calcular o PIB médio
--   Acessar a segunda linha completamente
+1.  Acesse a coluna de PIB usando `$`, calcule o PIB médio e acesse a segunda linha completamente
+2.  Quais regiões têm desemprego maior que 10%? Responda **olhando a tabela**, sem código
+3.  Execute `economia_regional[economia_regional$Taxa_Desemprego > "10", ]` e compare com a sua resposta
+4.  Não houve erro nem aviso. O que deu errado? Escreva a versão correta
+5.  Se travar, peça uma dica à IA, mas não a correção
 :::
 
 ::: {#exr-cap1-NA title=""}
-**Tratamento de Dados Faltantes**
+**Tratamento de Dados Faltantes** [IA liberada]{.ia-sim}
 
 Crie um dataframe com cotações mensais de 3 ativos (com alguns NA):
 
@@ -682,22 +692,135 @@ ativos <- data.frame(
 )
 ```
 
-Utilize:
-
--   `is.na()` para identificar dados faltantes
--   `na.omit()` para remover linhas com NA
--   Contar quantos NA existem em cada coluna
+1.  **Antes de usar IA**, conte na tabela quantos NA existem em cada coluna e quantas linhas estão completas
+2.  Peça à IA um código que identifique os NA, conte quantos há por coluna e calcule a média do `ativo_a`
+3.  Confira as contagens com as que você fez no item 1
+4.  Calcule a média do `ativo_a` de duas formas: com `mean(..., na.rm = TRUE)` e depois de aplicar `na.omit()` ao dataframe. Por que os valores diferem?
+5.  Qual das duas o código da IA usou? Ela justificou a escolha? Qual você usaria, e por quê?
 :::
 
 ::: {#exr-cap1-desafio title=""}
-**Análise Integrada**
+**Análise Integrada** [IA liberada]{.ia-sim}
 
-Com base em seus conhecimentos:
+Um colega pediu a uma IA um código para calcular a inflação média por estação do ano, considerando dezembro a fevereiro como verão, março a maio como outono, junho a agosto como inverno e setembro a novembro como primavera. A resposta foi esta:
 
-1.  Crie um vetor com 12 inflações mensais de um país (valores entre 0.3% e 0.8%)
-2.  Crie um fator com as estações do ano (4 repetições)
-3.  Combine em um dataframe com coluna "mês" (1:12)
-4.  Calcule a inflação média
-5.  Identifique em qual(is) mês(es) a inflação foi maior que a média
-6.  (Desafio extra) Calcule a inflação média por estação
+``` r
+inflacao_mensal <- c(0.35, 0.42, 0.38, 0.45, 0.40, 0.38,
+                     0.43, 0.39, 0.41, 0.37, 0.44, 0.36) / 100
+
+estacoes <- factor(rep(c("Verão", "Outono", "Inverno", "Primavera"), 3))
+
+analise_inflacao <- data.frame(mes = 1:12,
+                               estacao = estacoes,
+                               inflacao = inflacao_mensal)
+
+aggregate(inflacao ~ estacao, data = analise_inflacao, FUN = mean)
+```
+
+1.  Execute o código. Há erro ou aviso?
+2.  Calcule a inflação média e identifique em quais meses ela foi maior que a média
+3.  Imprima `analise_inflacao` e confira, linha a linha, a estação de cada mês. O que está errado?
+4.  Corrija o código, com ou sem IA, e mostre como você sabe que a nova versão está certa
+5.  Calcule **à mão** a média do verão e compare com a do código corrigido
+:::
+
+::: {.content-visible when-format="pdf"}
+\clearpage
+:::
+
+### A carteira da Marina
+
+Marina juntou R\$ 10.000 e decidiu investir pela primeira vez: 60% em uma ação e 40% em renda fixa.
+Todo mês, ela rebalanceia a carteira para manter essas proporções.
+
+Seis meses depois, ela abre a planilha com os dados abaixo e se pergunta: **meu dinheiro está ganhando da inflação?**
+
+| Mês          | Jan   | Fev   | Mar   | Abr   | Mai   | Jun   |
+|--------------|-------|-------|-------|-------|-------|-------|
+| Ação         | 0.04  | -0.03 | 0.02  | 0.05  | -0.02 | 0.01  |
+| Renda fixa   | 0.008 | 0.008 | 0.008 | 0.008 | 0.008 | 0.008 |
+| Inflação     | 0.004 | 0.005 | 0.003 | 0.006 | 0.004 | 0.005 |
+
+Ajude Marina a responder, escrevendo todo o código em um mesmo script.
+
+::: {#exr-cap1-carteira-tipos title=""}
+**Cadastrando a carteira** [Sem IA]{.ia-nao}
+
+Antes das contas, Marina quer registrar as informações básicas da carteira. Crie as variáveis abaixo:
+
+-   `valor_inicial`, com o valor investido
+-   `nome_carteira`, com um nome à sua escolha
+-   `perfil_risco`, um fator com o valor "Moderado"
+-   `rebalanceia`, indicando se a carteira é rebalanceada
+
+Em seguida:
+
+1.  **Antes de executar**, escreva a classe que você espera de cada variável
+2.  Confira com `class()` e com as funções da família `is.*`
+:::
+
+::: {#exr-cap1-carteira-coercao title=""}
+**Um número que não é número** [Sem IA]{.ia-nao}
+
+Marina copiou a inflação de janeiro da sua planilha, em português, e o valor chegou ao R como `"0,004"`.
+
+1.  Antes de executar, preveja o resultado de `as.numeric("0,004")`
+2.  Execute e explique o resultado e a mensagem que aparece
+3.  O que acontece ao criar `c(0.04, "-0.03")`? E ao somar 1 a esse vetor?
+:::
+
+::: {#exr-cap1-carteira-matriz title=""}
+**Os retornos de cada mês** [Sem IA]{.ia-nao}
+
+Para organizar os retornos, crie a matriz `retornos`, com 2 linhas (Ação e Renda fixa) e 6 colunas (Jan a Jun), e nomeie linhas e colunas.
+
+1.  Verifique as dimensões
+2.  Confira o retorno da Ação em abril com a tabela
+3.  Refaça a matriz sem `byrow = TRUE` e chame de `retornos_errada`. As dimensões mudaram? Houve aviso?
+4.  Que verificação simples revela que `retornos_errada` está errada?
+:::
+
+::: {#exr-cap1-carteira-vetores title=""}
+**Ganhou da inflação?** [Sem IA]{.ia-nao}
+
+Agora é possível responder à pergunta de Marina. As operações `+`, `-`, `*` e `/` entre vetores de mesmo tamanho são feitas elemento a elemento.
+Já `sum()` e `prod()` calculam a soma e o produto de todos os elementos de um vetor.
+
+1.  Calcule **à mão** o retorno da carteira em janeiro
+2.  Crie o vetor `inflacao` e o vetor `retorno_carteira`, com o código abaixo. Confira janeiro
+
+    ``` r
+    retorno_carteira <- 0.6 * retornos["Ação", ] +
+      0.4 * retornos["Renda fixa", ]
+    ```
+
+3.  Em quais meses a carteira venceu a inflação? Em quantos?
+4.  O retorno acumulado é `prod(1 + retorno_carteira) - 1`. Calcule-o e faça o mesmo para a inflação. A carteira venceu?
+5.  Calcule o saldo final e o retorno real acumulado, dado por `(1 + retorno) / (1 + inflação) - 1`, com os valores acumulados
+6.  Um amigo de Marina calculou `c(0.6, 0.4) * retornos["Ação", ]`. O código roda. O que ele calculou?
+:::
+
+::: {#exr-cap1-carteira-dados title=""}
+**Tudo em um só lugar** [IA como tutora]{.ia-tutora}
+
+Marina quer guardar tudo em um único objeto, para não se perder entre tantas variáveis.
+
+1.  Crie o dataframe `historico`, com as colunas `mes`, `retorno` e `inflacao`
+2.  Acrescente a coluna lógica `venceu` e filtre apenas os meses em que a carteira perdeu para a inflação
+3.  Crie a lista `carteira`, com os elementos `nome`, `valor_inicial`, `perfil` e `historico`
+4.  A partir de `carteira`, acesse o retorno de abril em uma única linha de código
+5.  Peça à IA outra forma de fazer o item 4 e explique por que as duas são equivalentes
+:::
+
+::: {#exr-cap1-carteira-na title=""}
+**O mês que faltou** [IA liberada]{.ia-sim}
+
+Ao revisar a planilha, Marina descobre que a inflação de abril era um palpite: o valor oficial ainda não tinha saído. Crie `inflacao_na`, uma cópia de `inflacao` com `NA` na posição 4.
+
+1.  Antes de usar IA, preveja o resultado de `sum(retorno_carteira > inflacao_na)`
+2.  Pergunte a uma IA: "Em R, como calculo a proporção de meses em que `retorno_carteira` é maior que `inflacao_na`?"
+3.  Execute a resposta. Sobre quantos meses a proporção foi calculada?
+4.  Compare com a resposta de um colega que usou outra IA. As duas tratam o `NA` da mesma forma?
+5.  Escreva, em uma frase, a decisão que você tomou sobre o mês faltante e por quê
+6.  Animada, Marina pensa em investir por mais um ano. Os seis meses bastam para dizer qual é a chance de ela perder para a inflação? O que falta saber?
 :::

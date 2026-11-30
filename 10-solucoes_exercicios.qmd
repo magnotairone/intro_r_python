@@ -21,15 +21,32 @@ retornos <- runif(10, -0.05, 0.10)
 # Verificando o tamanho do vetor
 length(retornos)
 
+# Um vetor lógico, com um valor para cada retorno
+class(retornos > 0)
+length(retornos > 0)
+
 # Acessando o 3º e 7º retornos
-retornos[c(3,7)]
+retornos[c(3, 7)]
 
 # Quais meses tiveram retorno positivo
-which( retornos > 0 )
+which(retornos > 0)
 retornos[retornos > 0]
 
 # Calculando o retorno médio
 mean(retornos)
+```
+
+**Erro comum**
+
+`retornos[3, 7]` gera erro: a vírgula separa linhas e colunas, e um vetor tem uma única dimensão.
+
+**Como verificar**
+
+A média precisa estar entre o menor e o maior retorno e, portanto, entre -0.05 e 0.10.
+
+```{r}
+min(retornos)
+max(retornos)
 ```
 :::
 
@@ -46,18 +63,28 @@ class(risco)
 # Visualizando os níveis (categorias)
 levels(risco)
 
-# Convertendo para números
-as.numeric(risco)
-
 # Contando quantas empresas estão em cada nível de risco
 table(risco)
 # ou
 summary(risco)
+
+# Convertendo para números
+as.numeric(risco)
 ```
 
-Observação: A função `factor()` cria categorias.
-`levels()` mostra as categorias únicas.
-`table()` ou `summary()` contam as frequências de cada categoria.
+**Erro comum**
+
+Supor que Baixo, Médio e Alto viram 1, 2 e 3. Por padrão, os níveis seguem a ordem alfabética: Alto é 1, Baixo é 2 e Médio é 3. Uma média desses números não teria significado, e o R não avisaria.
+
+**Como verificar**
+
+Observe `levels()` antes de converter e defina a ordem explicitamente:
+
+```{r}
+risco_ordenado <- factor(risco, levels = c("Baixo", "Médio", "Alto"))
+levels(risco_ordenado)
+as.numeric(risco_ordenado)
+```
 :::
 
 ::: {.solution title=""}
@@ -90,7 +117,20 @@ pib_matriz[, "Q3"]
 
 # Calculando o PIB total por estado
 rowSums(pib_matriz)
+
+# Primeira linha, primeira coluna e primeiro elemento
+pib_matriz[1, ]
+pib_matriz[, 1]
+pib_matriz[1]
 ```
+
+**Erro comum**
+
+Esquecer `byrow = TRUE`. A matriz continua 4×3, mas os valores são preenchidos por coluna.
+
+**Como verificar**
+
+Compare ao menos um valor fora da primeira linha e da primeira coluna com a tabela: `pib_matriz["RJ", "Q2"]` deve ser 720.
 :::
 
 ::: {.solution title=""}
@@ -121,6 +161,18 @@ empresa_data[["cotacoes"]][2]
 # Ou de forma alternativa
 empresa_data$cotacoes[2]
 ```
+
+**Erro comum**
+
+Usar colchetes simples quando se quer o conteúdo. `empresa_data["cotacoes"]` ainda é uma lista, e por isso `mean()` devolve `NA` com um aviso.
+
+**Como verificar**
+
+```{r}
+class(empresa_data["cotacoes"])
+class(empresa_data[["cotacoes"]])
+mean(empresa_data[["cotacoes"]])
+```
 :::
 
 ::: {.solution title=""}
@@ -138,15 +190,30 @@ economia_regional <- data.frame(
 # Acessando a coluna PIB usando $
 economia_regional$PIB_bilhoes
 
-# Filtrando regiões com desemprego > 10%
-regioes_alto_desemprego <- economia_regional[economia_regional$Taxa_Desemprego > 10, ]
-regioes_alto_desemprego
-
 # Calculando o PIB médio
 mean(economia_regional$PIB_bilhoes)
 
 # Acessando a segunda linha completamente
 economia_regional[2, ]
+
+# Filtrando regiões com desemprego > 10%
+economia_regional[economia_regional$Taxa_Desemprego > 10, ]
+```
+
+**Erro comum**
+
+Comparar número com texto. Em `Taxa_Desemprego > "10"`, o R converte os números para texto e compara na ordem de dicionário, em que "8.5" vem depois de "10". Todas as regiões são selecionadas, sem erro nem aviso.
+
+```{r}
+economia_regional$Taxa_Desemprego > "10"
+```
+
+**Como verificar**
+
+Conte os casos na tabela antes de filtrar e compare com o número de linhas do resultado:
+
+```{r}
+nrow(economia_regional[economia_regional$Taxa_Desemprego > 10, ])
 ```
 :::
 
@@ -172,51 +239,256 @@ colSums(is.na(ativos))
 ativos_completos <- na.omit(ativos)
 ativos_completos
 
-# Verificando as dimensões antes e depois
-nrow(ativos)      # 6 linhas originais
-nrow(ativos_completos)  # 2 linhas após remover NA
+# Duas médias diferentes para o mesmo ativo
+mean(ativos$ativo_a, na.rm = TRUE)
+mean(ativos_completos$ativo_a)
 ```
+
+**Erro comum**
+
+Aplicar `na.omit()` ao dataframe inteiro sem perceber o que se perde. Para calcular a média do `ativo_a` bastava ignorar um valor, mas `na.omit()` descarta também as linhas em que falta outro ativo.
+
+**Como verificar**
+
+```{r}
+nrow(ativos)            # 6 linhas originais
+nrow(ativos_completos)  # 3 linhas após remover NA
+```
+
+Não há uma escolha sempre correta. Se a análise usa só o `ativo_a`, `na.rm = TRUE` aproveita mais dados. Se compara os três ativos, pode ser preferível usar os mesmos meses para todos.
 :::
 
 ::: {.solution title=""}
 **Solução do @exr-cap1-desafio**
 
+O código original não gera erro nem aviso.
+
 ```{r}
-# 1. Criando um vetor com 12 inflações mensais
-set.seed(42)
 inflacao_mensal <- c(0.35, 0.42, 0.38, 0.45, 0.40, 0.38, 
                      0.43, 0.39, 0.41, 0.37, 0.44, 0.36) / 100
 
-# 2. Criando um fator com as estações do ano (4 repetições)
+# Código do enunciado
 estacoes <- factor(rep(c("Verão", "Outono", "Inverno", "Primavera"), 3))
+data.frame(mes = 1:12, estacao = estacoes)
+```
 
-# 3. Combinando em um dataframe
+**Erro comum**
+
+`rep(x, 3)` repete o vetor inteiro três vezes, e a estação muda a cada mês: fevereiro vira outono. Trocar por `rep(x, each = 3)` também não resolve, pois dezembro ficaria na primavera e março, no verão.
+
+```{r}
+# Versão corrigida
+estacoes <- factor(c("Verão", "Verão",
+                     rep("Outono", 3),
+                     rep("Inverno", 3),
+                     rep("Primavera", 3),
+                     "Verão"))
+
 analise_inflacao <- data.frame(
   mes = 1:12,
   estacao = estacoes,
   inflacao = inflacao_mensal
 )
 
-# 4. Calculando a inflação média
+# Inflação média
 inflacao_media <- mean(analise_inflacao$inflacao)
 inflacao_media
 
-# 5. Identificando meses com inflação maior que a média
-meses_acima_media <- analise_inflacao[analise_inflacao$inflacao > inflacao_media, ]
-meses_acima_media
+# Meses com inflação maior que a média
+analise_inflacao[analise_inflacao$inflacao > inflacao_media, ]
 
-# Ou apenas os números dos meses
-which(analise_inflacao$inflacao > inflacao_media)
-
-# 6. (Desafio extra) Calculando a inflação média por estação
-tapply(analise_inflacao$inflacao, analise_inflacao$estacao, mean)
-
-# Forma alternativa com aggregate
+# Inflação média por estação
 aggregate(inflacao ~ estacao, data = analise_inflacao, FUN = mean)
+
+# Forma alternativa com tapply
+tapply(analise_inflacao$inflacao, analise_inflacao$estacao, mean)
 ```
 
-Este exercício integra todos os conceitos anteriores.
-`tapply()` aplica uma função a grupos.
-`aggregate()` é alternativa mais clara para operações por grupo.
-Este é um exemplo prático de análise de dados que mestrandos em economia encontrarão frequentemente.
+**Como verificar**
+
+A média do verão usa janeiro, fevereiro e dezembro:
+
+```{r}
+(0.0035 + 0.0042 + 0.0036) / 3
+table(analise_inflacao$estacao)
+```
+
+Contar três meses por estação não basta: o código original também passa nesse teste. É preciso conferir **quais** meses estão em cada uma.
+:::
+
+### A carteira da Marina
+
+::: {.solution title=""}
+**Solução do @exr-cap1-carteira-tipos**
+
+```{r}
+valor_inicial <- 10000
+nome_carteira <- "Carteira da Marina"
+perfil_risco <- factor("Moderado")
+rebalanceia <- TRUE
+
+class(valor_inicial)
+class(nome_carteira)
+class(perfil_risco)
+class(rebalanceia)
+
+is.character(nome_carteira)
+is.character(perfil_risco)
+```
+
+**Erro comum**
+
+Achar que um fator é um texto: `is.character(perfil_risco)` é `FALSE`.
+:::
+
+::: {.solution title=""}
+**Solução do @exr-cap1-carteira-coercao**
+
+```{r}
+as.numeric("0,004")
+c(0.04, "-0.03")
+```
+
+Em R, o separador decimal é o ponto. A conversão de `"0,004"` falha, resulta em `NA` e gera um aviso.
+Já em `c(0.04, "-0.03")`, o vetor só pode ter um tipo e tudo vira texto, sem aviso. Somar 1 a esse vetor gera erro.
+
+**Como verificar**
+
+Aplique `class()` aos dados recém-importados e procure `NA` após qualquer conversão.
+:::
+
+::: {.solution title=""}
+**Solução do @exr-cap1-carteira-matriz**
+
+```{r}
+valores <- c(0.04, -0.03, 0.02, 0.05, -0.02, 0.01,
+             0.008, 0.008, 0.008, 0.008, 0.008, 0.008)
+
+retornos <- matrix(valores, nrow = 2, byrow = TRUE)
+rownames(retornos) <- c("Ação", "Renda fixa")
+colnames(retornos) <- c("Jan", "Fev", "Mar", "Abr", "Mai", "Jun")
+retornos
+
+dim(retornos)
+retornos["Ação", "Abr"]
+```
+
+**Erro comum**
+
+```{r}
+retornos_errada <- matrix(valores, nrow = 2)
+dim(retornos_errada)
+retornos_errada
+```
+
+Sem `byrow = TRUE`, as dimensões são as mesmas e não há aviso, mas os retornos estão trocados.
+
+**Como verificar**
+
+A renda fixa é constante. Logo, todos os valores da segunda linha devem ser 0.008, o que não acontece em `retornos_errada`.
+:::
+
+::: {.solution title=""}
+**Solução do @exr-cap1-carteira-vetores**
+
+Em janeiro, o retorno é $0{,}6 \times 0{,}04 + 0{,}4 \times 0{,}008 = 0{,}0272$.
+
+```{r}
+inflacao <- c(0.004, 0.005, 0.003, 0.006, 0.004, 0.005)
+retorno_carteira <- 0.6 * retornos["Ação", ] + 0.4 * retornos["Renda fixa", ]
+retorno_carteira
+
+# Meses em que a carteira venceu a inflação
+which(retorno_carteira > inflacao)
+sum(retorno_carteira > inflacao)
+
+# Valores acumulados
+acumulado <- prod(1 + retorno_carteira) - 1
+inflacao_acumulada <- prod(1 + inflacao) - 1
+acumulado
+inflacao_acumulada
+
+# Saldo final e retorno real acumulado
+valor_inicial * (1 + acumulado)
+(1 + acumulado) / (1 + inflacao_acumulada) - 1
+```
+
+Nesses seis meses, Marina ganhou da inflação: em 4 dos 6 meses e também no acumulado.
+
+**Erro comum**
+
+```{r}
+c(0.6, 0.4) * retornos["Ação", ]
+```
+
+O R recicla o vetor de pesos: 0.6 em janeiro, 0.4 em fevereiro, 0.6 em março e assim por diante. A renda fixa nem entra na conta, mas não há erro nem aviso, pois 6 é múltiplo de 2.
+
+**Como verificar**
+
+Compare um mês com a conta feita à mão. Use fevereiro também: em janeiro, a diferença poderia passar despercebida.
+:::
+
+::: {.solution title=""}
+**Solução do @exr-cap1-carteira-dados**
+
+```{r}
+historico <- data.frame(
+  mes = colnames(retornos),
+  retorno = retorno_carteira,
+  inflacao = inflacao
+)
+historico$venceu <- historico$retorno > historico$inflacao
+
+# Meses em que a carteira perdeu para a inflação
+historico[!historico$venceu, ]
+
+carteira <- list(
+  nome = nome_carteira,
+  valor_inicial = valor_inicial,
+  perfil = perfil_risco,
+  historico = historico
+)
+
+# Retorno de abril
+carteira$historico$retorno[4]
+carteira[["historico"]][4, "retorno"]
+```
+
+**Como verificar**
+
+Os meses perdidos (2) e os vencidos (4) devem somar 6.
+:::
+
+::: {.solution title=""}
+**Solução do @exr-cap1-carteira-na**
+
+```{r}
+inflacao_na <- inflacao
+inflacao_na[4] <- NA
+
+sum(retorno_carteira > inflacao_na)
+retorno_carteira > inflacao_na
+
+# Proporção ignorando o mês faltante
+mean(retorno_carteira > inflacao_na, na.rm = TRUE)
+```
+
+**Erro comum**
+
+Aceitar o resultado com `na.rm = TRUE` sem notar que a pergunta mudou: a proporção passa de 4 em 6 meses para 3 em 5.
+Outro erro é dividir por `length(inflacao_na)`, o que trata o mês faltante como se a carteira tivesse perdido:
+
+```{r}
+sum(retorno_carteira > inflacao_na, na.rm = TRUE) / length(inflacao_na)
+```
+
+**Como verificar**
+
+Conte quantos meses entraram na conta:
+
+```{r}
+sum(!is.na(retorno_carteira > inflacao_na))
+```
+
+Seis meses mostram o que aconteceu, mas não a **chance** de perder para a inflação. Outros seis meses poderiam ter sido bem diferentes. Para falar em chance, Marina precisaria imaginar muitos futuros possíveis para a carteira e observar em quantos deles ela perde.
 :::
