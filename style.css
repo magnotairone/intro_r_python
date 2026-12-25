@@ -82,3 +82,24 @@
     margin: 0 auto 1.25rem;
   }
 }
+
+/* Farol de uso de IA nos exercícios: selos Sem IA, IA como tutora e IA liberada */
+.ia-nao, .ia-tutora, .ia-sim {
+  display: inline-block;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0.05em 0.55em;
+  border-radius: 1em;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+.ia-nao    { color: #B00020; background: #FDECEE; }
+.ia-tutora { color: #8A5A00; background: #FFF4D6; }
+.ia-sim    { color: #1B6E20; background: #E8F5E9; }
+
+.ia-nao::before    { content: "🔴 "; }
+.ia-tutora::before { content: "🟡 "; }
+.ia-sim::before    { content: "🟢 "; }

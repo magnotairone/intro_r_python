@@ -43,6 +43,10 @@ crossref:
 
 bibliography: references.bib
 
+# selos do farol de uso de IA por extenso e em cor no PDF
+filters:
+  - scripts/farol.lua
+
 format:
   html:
     theme: cosmo

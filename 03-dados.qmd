@@ -341,6 +341,10 @@ gapminder_united |>
 
 ## Exercícios {#sec-ex-dados}
 
+::: {.callout-tip title="Uso de IA nestes exercícios"}
+Cada exercício traz um selo que diz como usar assistentes de IA: [Sem IA]{.ia-nao}, [IA como tutora]{.ia-tutora} ou [IA liberada com verificação]{.ia-sim}. O que cada um permite está explicado na @sec-farol.
+:::
+
 Vamos trabalhar com o conjunto de dados `billboard`. Neste conjunto de dados, cada observação é uma música. As três primeiras colunas (artista, faixa e data de entrada) são variáveis que descrevem a música. Em seguida, temos 76 colunas (wk1-wk76) que descrevem o ranking da música em cada semana. Aqui, os nomes das colunas são uma variável (a semana) e os valores das células são outra (o ranking).
 
 ```{r}
@@ -348,7 +352,7 @@ library(tidyverse)
 billboard
 ```
 
-**a)** Aplique uma tranformação na base de dados para deixá-la no formato abaixo.
+**a)** [Sem IA]{.ia-nao} Aplique uma tranformação na base de dados para deixá-la no formato abaixo.
 
 ```{r echo=FALSE}
 billboard |> 
@@ -359,7 +363,7 @@ billboard |>
   )
 ```
 
-**b)** Observe o resultado do item **a)**. O que acontece se uma música estiver no top 100 por menos de 76 semanas? Pegue a música "Baby Don't Cry" de 2 Pac, por exemplo. A saída acima sugere que ela esteve no top 100 por apenas 7 semanas, e todas as semanas restantes são preenchidas com valores ausentes (`NA`). Esses NAs na verdade não representam observações desconhecidas; eles foram forçados a existir pela estrutura do conjunto de dados. Altere o código usado em **a)** para remover esses `NA`s. Responda: Quantas linhas sobraram? (Dica: veja a documentação da função `pivot_longer`.)
+**b)** [IA como tutora]{.ia-tutora} Observe o resultado do item **a)**. O que acontece se uma música estiver no top 100 por menos de 76 semanas? Pegue a música "Baby Don't Cry" de 2 Pac, por exemplo. A saída acima sugere que ela esteve no top 100 por apenas 7 semanas, e todas as semanas restantes são preenchidas com valores ausentes (`NA`). Esses NAs na verdade não representam observações desconhecidas; eles foram forçados a existir pela estrutura do conjunto de dados. Altere o código usado em **a)** para remover esses `NA`s. Responda: Quantas linhas sobraram? (Dica: veja a documentação da função `pivot_longer`.)
 
 ```{r eval=FALSE, echo=FALSE}
 #resposta
@@ -372,7 +376,7 @@ billboard |>
   )
 ```
 
-**c)** Você deve ter percebido que no resultado do item **a)**, o tipo da coluna `week` é caractere. Faça a transformação adequada para obter uma coluna com valores numéricos.
+**c)** [Sem IA]{.ia-nao} Você deve ter percebido que no resultado do item **a)**, o tipo da coluna `week` é caractere. Faça a transformação adequada para obter uma coluna com valores numéricos.
 
 ```{r echo=FALSE, eval=FALSE}
 #resposta
@@ -388,7 +392,7 @@ billboard_longer <- billboard |>
   )
 ```
 
-**d)** Qual música ficou por mais semanas no top 100 da Billboard em 2000? Por quantas semanas essa música apareceu no ranking? E qual música ficou por menos tempo no ranking.
+**d)** [Sem IA]{.ia-nao} Qual música ficou por mais semanas no top 100 da Billboard em 2000? Por quantas semanas essa música apareceu no ranking? E qual música ficou por menos tempo no ranking.
 
 ```{r echo=FALSE, eval=FALSE}
 billboard_longer |> 
@@ -397,7 +401,7 @@ billboard_longer |>
   arrange(desc(n)) 
 ```
 
-**e)** Qual música ficou exatamente 10 semanas no top 100 da Billboard em 2000? Caso exista mais de uma música nessa condição, considere a que primeiro entrou no ranking.
+**e)** [IA como tutora]{.ia-tutora} Qual música ficou exatamente 10 semanas no top 100 da Billboard em 2000? Caso exista mais de uma música nessa condição, considere a que primeiro entrou no ranking.
 
 ```{r echo=FALSE, eval=FALSE}
 billboard_longer |> 

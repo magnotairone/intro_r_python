@@ -374,7 +374,11 @@ Quando você estiver explorando diferentes tipos de gráficos para visualizar se
 
 ## Exercícios
 
-**1.** Vamos utilizar os dados da Billboard que foram apresentados na @sec-ex-dados. Sua tarefa é reproduzir os gráficos abaixo utilizando técnicas de processamento de dados com `dplyr` e visualização de dados com `ggplot`.
+::: {.callout-tip title="Uso de IA nestes exercícios"}
+Cada exercício traz um selo que diz como usar assistentes de IA: [Sem IA]{.ia-nao}, [IA como tutora]{.ia-tutora} ou [IA liberada com verificação]{.ia-sim}. O que cada um permite está explicado na @sec-farol.
+:::
+
+**1.** [IA como tutora]{.ia-tutora} Vamos utilizar os dados da Billboard que foram apresentados na @sec-ex-dados. Sua tarefa é reproduzir os gráficos abaixo utilizando técnicas de processamento de dados com `dplyr` e visualização de dados com `ggplot`.
 
 **a)** O gráfico abaixo mostra o histórico de cada musica no ranking ao longo das semanas.
 
@@ -423,7 +427,7 @@ billboard_longer |>
   theme_bw() 
 ```
 
-**2.** Utilize os dados gerados na @sec-fluxos-for que representam o preço de fechamento de uma ação e reproduza o gráfico abaixo, mostrando a evolução da média móvel ao longo do tempo.
+**2.** [IA como tutora]{.ia-tutora} Utilize os dados gerados na @sec-fluxos-for que representam o preço de fechamento de uma ação e reproduza o gráfico abaixo, mostrando a evolução da média móvel ao longo do tempo.
 
 ```{r echo=FALSE}
 set.seed(42)
@@ -442,7 +446,7 @@ ggplot2::ggplot(tidyr::tibble(t=5:30, mm=media_movel), ggplot2::aes(t, mm)) +
   ggplot2::theme_bw()
 ```
 
-**3. (Desafio)** Reproduza o gráfico de dispersão abaixo que foi apresentado na @sec-fluxos-funcoes.
+**3. (Desafio)** [IA liberada com verificação]{.ia-sim} Reproduza o gráfico de dispersão abaixo que foi apresentado na @sec-fluxos-funcoes.
 
 ```{r echo=FALSE}
 # Função para realizar regressão linear simples
@@ -473,4 +477,4 @@ ggplot2::ggplot(tidyr::tibble(anos_educacao = anos_educacao,
   ggplot2::theme(legend.position = "bottom")
 ```
 
-**4.** Reproduza a figura apresentada na @sec-dados-groupby.
+**4.** [IA como tutora]{.ia-tutora} Reproduza a figura apresentada na @sec-dados-groupby.

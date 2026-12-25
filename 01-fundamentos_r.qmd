@@ -578,8 +578,16 @@ Um dado pode ser marcado como `NA` em diversas situações, incluindo
 
 ## Exercícios
 
+::: {.callout-tip title="Uso de IA nestes exercícios"}
+Cada exercício traz um selo que diz como usar assistentes de IA: [Sem IA]{.ia-nao}, [IA como tutora]{.ia-tutora} ou [IA liberada com verificação]{.ia-sim}. O que cada um permite está explicado na @sec-farol.
+:::
+
+::: {.callout-tip title="Uso de IA nestes exercícios"}
+Cada exercício traz um selo que diz como usar assistentes de IA: [Sem IA]{.ia-nao}, [IA como tutora]{.ia-tutora} ou [IA liberada com verificação]{.ia-sim}. O que cada um permite está explicado na @sec-farol.
+:::
+
 :::: {#exr-cap1-retornos .exr title="Análise de Retornos de Ações"}
-**Análise de Retornos de Ações**
+**Análise de Retornos de Ações** [Sem IA]{.ia-nao}
 
 Você é um analista de investimentos.
 Crie um vetor com 10 retornos mensais de uma ação (valores aleatórios entre -0.05 e 0.10).
@@ -596,7 +604,7 @@ Considere usar `runif()` para gerar os dados.
 ::::
 
 ::: {#exr-cap1-risco-credito .exr title=""}
-**Classificação de Risco de Crédito**
+**Classificação de Risco de Crédito** [Sem IA]{.ia-nao}
 
 Crie um fator com a classificação de risco ("Baixo", "Médio", "Alto") de 8 empresas: `c("Baixo", "Médio", "Alto", "Baixo", "Alto", "Médio", "Baixo", "Alto")`
 
@@ -609,7 +617,7 @@ Utilize:
 :::
 
 ::: {#exr-cap1-matriz .exr title=""}
-**Matriz de Dados Econômicos**
+**Matriz de Dados Econômicos** [Sem IA]{.ia-nao}
 
 Crie uma matriz 4×3 representando PIB trimestral (em bilhões) de 4 estados:
 
@@ -631,7 +639,7 @@ Utilize:
 :::
 
 ::: {#exr-cap1-lista title=""}
-**Lista de Informações de Empresa**
+**Lista de Informações de Empresa** [Sem IA]{.ia-nao}
 
 Crie uma lista chamada `empresa_data` contendo:
 
@@ -648,7 +656,7 @@ Utilize:
 :::
 
 ::: {#exr-cap1-dataframe title=""}
-**DataFrame de Economia Regional**
+**DataFrame de Economia Regional** [Sem IA]{.ia-nao}
 
 Crie um dataframe com dados de 5 regiões brasileiras:
 
@@ -669,7 +677,7 @@ Utilize:
 :::
 
 ::: {#exr-cap1-NA title=""}
-**Tratamento de Dados Faltantes**
+**Tratamento de Dados Faltantes** [Sem IA]{.ia-nao}
 
 Crie um dataframe com cotações mensais de 3 ativos (com alguns NA):
 
@@ -690,7 +698,7 @@ Utilize:
 :::
 
 ::: {#exr-cap1-desafio title=""}
-**Análise Integrada**
+**Análise Integrada** [IA como tutora]{.ia-tutora}
 
 Com base em seus conhecimentos:
 

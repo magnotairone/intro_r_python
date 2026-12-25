@@ -12,6 +12,20 @@ Este é um livro em constante evolução, projetado para crescer e se adaptar. S
 
 Meus sinceros agradecimentos a Luiza Tuler pela revisão do conteúdo deste livro.
 
+## Uso de IA nos exercícios {#sec-farol}
+
+Assistentes de inteligência artificial (IA), como o ChatGPT, o Claude e o Gemini, escrevem código em R e em Python com facilidade. Eles podem acelerar muito o aprendizado ou podem impedi-lo, se fizerem o trabalho por você. Para deixar claro quando e como usá-los, cada exercício deste livro traz um selo, como um farol:
+
+- [Sem IA]{.ia-nao} **Resolva por conta própria.** São exercícios de fundamentos: o objetivo é fixar a sintaxe e o raciocínio básico, e isso só acontece quando você mesmo escreve o código, erra e corrige. Consulte o livro e a documentação (`?funcao` no R, `help(funcao)` no Python), mas não use IA.
+- [IA como tutora]{.ia-tutora} **Peça explicações e dicas, mas não a solução.** A IA pode explicar uma função, uma mensagem de erro ou um conceito, e pode sugerir por onde começar. O código final deve ser escrito por você.
+- [IA liberada com verificação]{.ia-sim} **A IA pode gerar código, desde que você o verifique.** Antes de rodar o código gerado, leia-o e preveja o que ele deve fazer. Depois, confira o resultado com um caso pequeno que você consiga calcular à mão. Se não souber explicar cada linha, volte ao modo tutora.
+
+::: {.callout-note title="Exemplo de pedido à IA como tutora"}
+> Estou aprendendo R e preciso transformar as colunas `wk1`, `wk2`, ... de uma tabela em linhas. Não me dê o código pronto. Explique qual função do `tidyr` faz isso, o que significa cada argumento dela e me dê uma dica de como começar.
+
+O pedido diz o que você está tentando fazer, deixa claro que você quer aprender e pede explicação em vez de solução.
+:::
+
 <!-- See @knuth84 for additional discussion of literate programming. -->
 
 <!-- IDEIAS: -->

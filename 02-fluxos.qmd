@@ -557,7 +557,11 @@ Isso tornará as funções e conjuntos de dados do pacote disponíveis para uso 
 
 ## Exercícios
 
-**1.** Neste exercício, vamos simular o lançamento de uma moeda e armazenar os resultados como um fator contendo os níveis "cara" e "coroa". Para isso, siga os passos abaixo:
+::: {.callout-tip title="Uso de IA nestes exercícios"}
+Cada exercício traz um selo que diz como usar assistentes de IA: [Sem IA]{.ia-nao}, [IA como tutora]{.ia-tutora} ou [IA liberada com verificação]{.ia-sim}. O que cada um permite está explicado na @sec-farol.
+:::
+
+**1.** [Sem IA]{.ia-nao} Neste exercício, vamos simular o lançamento de uma moeda e armazenar os resultados como um fator contendo os níveis "cara" e "coroa". Para isso, siga os passos abaixo:
 
 **a)** Utilize o comando abaixo para gerar amostras aleatórias seguindo a distribuição binomial para simular o lançamento de 100 moedas:
 
@@ -572,7 +576,7 @@ lancamentos <- rbinom(100, 1, 0.5)
 
 **d)** Utilize um loop para percorrer o vetor de traz para frente e descubra qual foi o último lançamento que resultado em uma "cara".
 
-**2.** Trabalhando com dados de pacotes.
+**2.** [IA como tutora]{.ia-tutora} Trabalhando com dados de pacotes.
 
 **a)** Instale o pacote `nycflights13` utilizando o comando abaixo:
 

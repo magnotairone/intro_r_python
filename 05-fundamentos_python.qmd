@@ -566,15 +566,19 @@ transacao2.print_info()
 
 ## Exercícios
 
-**1.** Trabalhando com tipos de dados básicos
+::: {.callout-tip title="Uso de IA nestes exercícios"}
+Cada exercício traz um selo que diz como usar assistentes de IA: [Sem IA]{.ia-nao}, [IA como tutora]{.ia-tutora} ou [IA liberada com verificação]{.ia-sim}. O que cada um permite está explicado na @sec-farol.
+:::
+
+**1.** [Sem IA]{.ia-nao} Trabalhando com tipos de dados básicos
 
 **a)** Crie variáveis para representar dados econômicos, como o PIB de pelo menos três países, taxas de inflação ou taxas de desemprego. Use valores recentes e históricos para criar um conjunto diversificado de dados econômicos que representem diferentes contextos econômicos ao redor do mundo.
 
 **b)** Realize operações matemáticas básicas com esses dados, como calcular médias, taxas de crescimento ou proporções. Por exemplo, você pode calcular médias dos valores do PIB, taxas de crescimento do PIB ao longo do tempo, proporções entre diferentes indicadores econômicos (como o PIB per capita em relação ao PIB total), entre outras operações.
 
-**2.** Durante a análise de dados, pode ser necessário converter entre diferentes tipos de dados. Utilize os tipos de dados fundamentais (integers, floats, strings) e aplique coerção de tipos conforme necessário. Considere, por exemplo que as variáveis representando o PIB foram dadas em formato `string`. Então, converta um tipo `float` para computar a média dos PIBs considerados. Depois disso, converta novamente os valores de PIB em uma `string` para formatação de saída ser no seguinte formato `1,111%`.
+**2.** [Sem IA]{.ia-nao} Durante a análise de dados, pode ser necessário converter entre diferentes tipos de dados. Utilize os tipos de dados fundamentais (integers, floats, strings) e aplique coerção de tipos conforme necessário. Considere, por exemplo que as variáveis representando o PIB foram dadas em formato `string`. Então, converta um tipo `float` para computar a média dos PIBs considerados. Depois disso, converta novamente os valores de PIB em uma `string` para formatação de saída ser no seguinte formato `1,111%`.
 
-**3.** Utilize o código abaixo para gerar um pandas dataframe que representa o preço de fechamento de uma ação
+**3.** [IA como tutora]{.ia-tutora} Utilize o código abaixo para gerar um pandas dataframe que representa o preço de fechamento de uma ação
 
 ```{python}
 import pandas as pd
@@ -609,7 +613,7 @@ print(df_precos_acoes.head())
 
 ```
 
-**4.** Considere a lista armazenada na variável `pib_anos` abaixo e utilize uma compreensão de lista para calcular o crescimento percentual do PIB em relação ao ano anterior para cada país.
+**4.** [Sem IA]{.ia-nao} Considere a lista armazenada na variável `pib_anos` abaixo e utilize uma compreensão de lista para calcular o crescimento percentual do PIB em relação ao ano anterior para cada país.
 
 ```{python}
 # Lista de PIB de um pais nos últimos cinco anos
@@ -626,7 +630,7 @@ for i, crescimento in enumerate(crescimento_pib):
     print(f"País {i + 2}: {crescimento:.2f}%")
 ```
 
-**5.** Escreva uma função chamada `calcular_ipc` que receba três argumentos:
+**5.** [IA como tutora]{.ia-tutora} Escreva uma função chamada `calcular_ipc` que receba três argumentos:
 
 -   cesta_de_produtos: Um dicionário que mapeia cada produto a sua quantidade na cesta.
 -   precos_atual: Um dicionário que mapeia cada produto ao seu preço atual.
@@ -667,7 +671,7 @@ print("O Índice de Preços ao Consumidor (IPC) é:", ipc)
 
 ```
 
-**6.** Você está encarregado de desenvolver um sistema para registrar e gerenciar transações de compra e venda de ações, além de calcular informações importantes sobre a carteira de investimentos. Para isso, você deve implementar duas classes em Python: `Transacao` e `Carteira.`
+**6.** [IA liberada com verificação]{.ia-sim} Você está encarregado de desenvolver um sistema para registrar e gerenciar transações de compra e venda de ações, além de calcular informações importantes sobre a carteira de investimentos. Para isso, você deve implementar duas classes em Python: `Transacao` e `Carteira.`
 
 A classe `Transacao` representa uma única transação de compra ou venda de ações. Ela possui os seguintes atributos:
 
